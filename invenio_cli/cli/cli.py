@@ -274,13 +274,13 @@ def run_worker(
             "Use --celery-schedulers instead.",
             err=True,
         )
-        celery_schedulers = jobs_scheduler
 
     commands = LocalCommands(cli_config)
     processes = commands.run_worker(
         celery_log_file=celery_log_file,
         celery_log_level=celery_log_level,
         celery_pool=celery_pool,
+        jobs_scheduler=jobs_scheduler,
         celery_schedulers=celery_schedulers,
     )
     ProcessesSupervisor(click.echo).supervise(processes)
@@ -316,7 +316,6 @@ def run_all(
             "Use --celery-schedulers instead.",
             err=True,
         )
-        celery_schedulers = jobs_scheduler
 
     host = host or cli_config.get_web_host()
     port = port or cli_config.get_web_port()
@@ -330,6 +329,7 @@ def run_all(
         celery_log_file=celery_log_file,
         celery_log_level=celery_log_level,
         celery_pool=celery_pool,
+        jobs_scheduler=jobs_scheduler,
         celery_schedulers=celery_schedulers,
     )
     ProcessesSupervisor(click.echo).supervise(processes)
